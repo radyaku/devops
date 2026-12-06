@@ -5,14 +5,13 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Redis;
 use Illuminate\Support\Facades\Route;
 
-// Arahkan halaman utama langsung ke controller Vue/Inertia Dashboard
 Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 Route::redirect('/dashboard', '/');
 
-// Endpoint healthcheck untuk Nginx & smoke test CI/CD
 Route::get('/health', function () {
     $status = [
         'status' => 'ok',
+        'version' => config('app.version', env('APP_VERSION', 'dev-local')),
         'services' => [
             'database' => 'up',
             'redis' => 'up',

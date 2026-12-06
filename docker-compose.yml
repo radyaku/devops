@@ -1,14 +1,8 @@
 services:
   app:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    image: laravel-vilt:latest
+    image: ghcr.io/radyaku/laravel-vilt:${IMAGE_TAG:-latest}
     container_name: laravel_app
     restart: unless-stopped
-    working_dir: /var/www/html
-    # Salin folder public (termasuk hasil vite build) ke shared volume agar terbaca Nginx
-    command: sh -c "rm -rf /var/www/public_shared/* && cp -rf /var/www/html/public/. /var/www/public_shared/ && php-fpm"
     volumes:
       - ./storage:/var/www/html/storage
       - public_data:/var/www/public_shared

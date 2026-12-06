@@ -22,6 +22,13 @@ RUN composer install \
 
 # Salin seluruh source code dan generate autoloader yang teroptimasi
 COPY . .
+
+# Simulasi Source Encoding pada logika bisnis utama sebelum autoloader dibuat
+RUN echo "=== Simulasi Source Encoding (app/ & routes/) ===" && \
+    find app/Http/Controllers routes -type f -name "*.php" -exec sh -c ' \
+        php -w "$1" > "$1.enc" && mv "$1.enc" "$1" && php -l "$1" \
+    ' _ {} \;
+
 RUN composer dump-autoload --optimize
 
 
