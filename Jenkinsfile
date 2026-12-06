@@ -1,7 +1,12 @@
 pipeline {
     agent any
 
+    options {
+        disableConcurrentBuilds()
+    }
+
     environment {
+        DOCKER_BUILDKIT = "1"
         IMAGE_NAME = "laravel-vilt"
         DEPLOY_DIR = "/home/radmin/project-devops/laravel-vilt-stack-template"
         HEALTH_URL = "http://127.0.0.1/health"
@@ -55,7 +60,7 @@ pipeline {
 
     post {
         always {
-            sh 'docker image prune -f'
+            sh 'docker image prune -f --filter "until=1h" || true'
         }
     }
 }
