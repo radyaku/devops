@@ -26,14 +26,23 @@ pipeline {
         stage('2. Quality Gates (Lint, Test, Audit)') {
             steps {
                 sh """
-                    docker run --rm -v "\${WORKSPACE}:/app" -w /app composer:2 sh -c "
-                        cp -n .env.example .env &&
-                        composer install --no-interaction --prefer-dist &&
-                        php artisan key:generate &&
-                        ./vendor/bin/pint --test &&
-                        php artisan test &&
-                        composer audit --no-interaction
-                    "
+                    docker run --rm -v composer_bin:/cbin composer:2 cp /usr/bin/composer /cbin/composer
+
+                    docker run --rm \
+                        -u \$(id -u):\$(id -g) \
+                        -e HOME=/tmp \
+                        -e COMPOSER_HOME=/tmp/.composer \
+                        -v "${WORKSPACE}:/app" \
+                        -v composer_bin:/cbin:ro \
+                        -w /app \
+                        php:8.2-cli-alpine sh -c "
+                            cp -n .env.example .env &&
+                            /cbin/composer install --no-interaction --prefer-dist &&
+                            php artisan key:generate &&
+                            ./vendor/bin/pint --test &&
+                            php artisan test &&
+                            /cbin/composer audit --no-interaction
+                        "
                 """
             }
         }
