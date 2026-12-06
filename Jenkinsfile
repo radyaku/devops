@@ -35,7 +35,7 @@ pipeline {
                         -v "${WORKSPACE}:/app" \
                         -v composer_bin:/cbin:ro \
                         -w /app \
-                        php:8.2-cli-alpine sh -c "
+                        php:8.3-cli-alpine sh -c "
                             cp -n .env.example .env &&
                             /cbin/composer install --no-interaction --prefer-dist &&
                             php artisan key:generate &&
