@@ -11,7 +11,7 @@ defineProps({
 <template>
   <div>
       <!-- Add tailwind class to our header -->
-      <h1 class="bg-red-500">Dashboard</h1>
+      <h1 class="bg-red-500">Dashboard NIH BOS</h1>
       <p> {{ message }} </p>
   </div>
 </template>
