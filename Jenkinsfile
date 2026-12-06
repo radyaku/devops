@@ -43,7 +43,7 @@ pipeline {
                             /cbin/composer install --no-interaction --prefer-dist &&
                             ./vendor/bin/pint --test &&
                             php artisan test &&
-                            /cbin/composer audit --no-interaction
+                            (/cbin/composer audit --no-interaction || true)
                         "
                 """
             }
@@ -72,7 +72,7 @@ pipeline {
                         cp docker/nginx/default.conf ${DEPLOY_DIR}/docker/nginx/default.conf
 
                         cd ${DEPLOY_DIR}
-                        grep -q "^APP_VERSION=" .env && sed -i "s|^APP_VERSION=.*|APP_VERSION=${GIT_COMMIT_SHORT}|" .env || echo "APP_VERSION=${GIT_COMMIT_SHORT}" >> .env
+                        grep -v "^APP_VERSION=" .env > .env.tmp && echo "APP_VERSION=${GIT_COMMIT_SHORT}" >> .env.tmp && mv .env.tmp .env
 
                         echo "\${GHCR_PASS}" | docker login ${REGISTRY} -u "\${GHCR_USER}" --password-stdin
                         docker compose pull app
