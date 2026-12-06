@@ -23,7 +23,7 @@ Route::get('/health', function () {
 
     try {
         DB::connection()->getPdo();
-    } catch (\Throwable $e) {
+    } catch (Throwable $e) {
         $status['status'] = 'degraded';
         $status['services']['database'] = 'down';
         $httpCode = 503;
@@ -31,7 +31,7 @@ Route::get('/health', function () {
 
     try {
         Redis::connection()->ping();
-    } catch (\Throwable $e) {
+    } catch (Throwable $e) {
         $status['status'] = 'degraded';
         $status['services']['redis'] = 'down';
         $httpCode = 503;
