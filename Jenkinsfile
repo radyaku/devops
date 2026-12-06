@@ -32,13 +32,15 @@ pipeline {
                         -u \$(id -u):\$(id -g) \
                         -e HOME=/tmp \
                         -e COMPOSER_HOME=/tmp/.composer \
+                        -e APP_ENV=testing \
+                        -e APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA= \
+                        -e DB_CONNECTION=sqlite \
+                        -e DB_DATABASE=:memory: \
                         -v "${WORKSPACE}:/app" \
                         -v composer_bin:/cbin:ro \
                         -w /app \
                         php:8.3-cli-alpine sh -c "
-                            cp -n .env.example .env &&
                             /cbin/composer install --no-interaction --prefer-dist &&
-                            php artisan key:generate &&
                             ./vendor/bin/pint --test &&
                             php artisan test &&
                             /cbin/composer audit --no-interaction
